@@ -172,6 +172,8 @@ class MainWindow(Gtk.Window):
     def _on_spin_changed(self, spin, config_key):
         val = int(spin.get_value())
         self.app.config.set(config_key, val)
+        if config_key == "polling_interval":
+            self.app.proximity_monitor.update_polling_interval()
 
     # ------ ADVANCED TAB ------
     def _create_advanced_tab(self):
